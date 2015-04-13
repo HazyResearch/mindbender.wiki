@@ -5,6 +5,7 @@ It is part of the Mindbender tool chain, which can be downloaded from the [relea
 The following sections (will) serve as a reference manual for Mindtagger configuration and templates.
 
 ## Using Mindtagger
+TBD
 ### Launching Mindtagger
 ### Choosing a task
 ### Adding tags to data items
@@ -13,8 +14,12 @@ The following sections (will) serve as a reference manual for Mindtagger configu
 
 
 ## Creating a new task
+TBD
 ### mindtagger.conf
 #### Specifying input
+
+
+
 
 ## Defining tag schema
 
@@ -94,10 +99,98 @@ Mindtagger uses distinct UI elements and data representations for different type
   * n-ary tags or named unary tags are represented as an object mapping the parameter names to their values.
 
 
+
+
+
 ## Creating/extending task template
+Task template defines the presentation of data items as well as the interactions allowed/supported in each task.
+Ordinary HTML syntax is used with a few extension:
+
+* A data item field can be inserted by surrounding the name with two curly braces, e.g., `{{item.foo}}` for inserting the value of `foo`.
+* Special directives and attributes can be decorated to existing HTML tags (or they can appear as tags wrapping a block of HTML).
+
+In fact, Mindtagger is built with [AngularJS](http://angularjs.org), and any AngularJS directives and expressions can be used in the template.
+
+### General structure of a task template
+TBD
+```html
+<mindtagger mode="...">
+  <template for="...">
+    HTML fragment
+  </template>
+  ...
+</mindtagger>
+```
 
 ### Rendering word arrays
-#### Highlighting words
-#### Making words selectable
+In text-based DeepDive apps, you will find arrays of words used everywhere along with their NLP markups.
+Mindtagger provides a directive for presenting such an array as a normal sentence.
 
-### AngularJS syntax
+```html
+<span mindtagger-word-array="item.words"
+      array-format="postgres">
+  (words in the "words" column of the input will be rendered here as a normal sentence)
+</span>
+```
+
+If the array is serialized in a certain way and the `item.words` is a flat string, `array-format=` should be specified.  Valid values for `array-format` are:
+* `postgres` which let Mindtagger parse the string
+* `python`
+* `json` (default)
+
+#### Highlighting words
+When presenting the sentence, certain words can be highlighted, i.e., styled differently.
+Adding a `mindtagger-highlight-words` directive that specifies the word indexes and the desired style in CSS under the `mindtagger-word-array` directive will do the job.
+For example, if you have a column named `mention_pos` that holds an array of integers that are indexes of words to highlight the backgound in yellow, you can write as follows:
+```html
+<span mindtagger-word-array="...">
+  <mindtagger-highlight-words
+   index-array="item.mention_pos"
+   array-format="postgres"
+   with-style="background-color: yellow;" />
+</span>
+```
+
+There are several ways for specifying the word indexes:
+* `from` and `to` for a contiguous range of words by the beginning and ending indexes, e.g.:
+    ```html
+    <mindtagger-highlight-words from="4" to="12" ...>
+    ```
+
+* `from` and `length` for a contiguous range of words by the beginning index and the length of words, e.g.:
+    ```html
+    <mindtagger-highlight-words from="4" length="9" ...>
+    ```
+
+* `froms` and `tos` that hold arrays of beginning and ending indexes for multiple contiguous ranges of words.
+  The two arrays should have the same length.
+  Here's an example:
+    ```html
+    <mindtagger-highlight-words froms="[4,20,25]" tos="[12,21,29]" ...>
+    ```
+
+* `froms` and `lengths` that hold arrays of beginning indexes and lengths for multiple contiguous ranges of words.
+  The two arrays should have the same length.
+  Here's an example:
+    ```html
+    <mindtagger-highlight-words froms="[4,20,25]" lengths="[9,2,5]" ...>
+    ```
+
+* `index-array` for an array of possibly non-contiguous words, e.g.:
+    ```html
+    <mindtagger-highlight-words
+     index-array="'{4,5,6,7,8,9,10,11,12}'"
+     array-format="postgres" ...>
+    ```
+    An optional `array-format` attribute can hint at how to parse the serialized string.
+
+* `index-arrays` that holds arrays of arrays of word indexes for multiple non-contiguous ranges of words, e.g.:
+    ```html
+    <mindtagger-highlight-words
+     index-arrays="'{{4,5,6,7,8,9,10,11,12},{20,21},{25,27,29}}'"
+     array-format="postgres" ...>
+    ```
+
+
+#### Making words selectable
+TBD
