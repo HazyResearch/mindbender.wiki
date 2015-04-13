@@ -1,6 +1,8 @@
-Mindtagger is a general data annotation tool that provides a customizable interactive graphical user interface.
+Mindtagger is an interactive data annotation tool primarily for developing knowledge base construction systems.
 
-(More documentation will come along soon...)
+It is part of the Mindbender tool chain, which can be downloaded from the [releases page](https://github.com/HazyResearch/mindbender/releases).  How you prepare its input and use its output are documented in [a tutorial written for DeepDive](http://deepdive.stanford.edu/doc/basics/labeling.html) that discusses labeling data products.
+
+The following sections (will) serve as a reference manual for Mindtagger configuration and templates.
 
 ## Using Mindtagger
 ### Launching Mindtagger
